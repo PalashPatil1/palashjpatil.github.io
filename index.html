@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palash Patil – Senior iOS Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #18181f;
+    --accent: #6c63ff;
+    --accent2: #a78bfa;
+    --accent3: #38bdf8;
+    --text: #f0effe;
+    --muted: #8882b0;
+    --border: rgba(108,99,255,0.18);
+    --card: rgba(255,255,255,0.04);
+    --tag-bg: rgba(108,99,255,0.12);
+    --tag-text: #a78bfa;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  a { color: var(--accent2); text-decoration: none; }
+  a:hover { color: var(--accent3); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 80px 48px 60px;
+    background: linear-gradient(135deg, #0d0b1e 0%, #0a0a0f 60%, #0b1220 100%);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(108,99,255,0.12) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 60% at 20% 20%, rgba(56,189,248,0.07) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 36px;
+    align-items: center;
+    max-width: 960px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .avatar {
+    width: 88px; height: 88px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent3));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 28px; font-weight: 800;
+    color: #fff;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 3px rgba(108,99,255,0.25);
+  }
+
+  .badge-available {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(34,197,94,0.1);
+    color: #4ade80;
+    border: 1px solid rgba(34,197,94,0.25);
+    border-radius: 20px;
+    font-size: 12px; font-weight: 500;
+    padding: 3px 12px;
+    margin-bottom: 10px;
+  }
+  .badge-available::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #4ade80; display: block; }
+
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 42px; font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.05;
+    background: linear-gradient(90deg, #f0effe 0%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 6px;
+  }
+
+  .hero-title {
+    font-size: 16px; font-weight: 400;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+
+  .hero-contacts {
+    display: flex; flex-wrap: wrap; gap: 12px;
+  }
+
+  .contact-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 12px;
+    transition: color 0.2s;
+  }
+  .contact-chip:hover { color: var(--accent2); border-color: rgba(108,99,255,0.4); }
+
+  /* STATS */
+  .stats-bar {
+    display: flex; flex-wrap: wrap; gap: 2px;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat {
+    flex: 1; min-width: 140px;
+    padding: 24px 28px;
+    border-right: 1px solid var(--border);
+  }
+  .stat:last-child { border-right: none; }
+
+  .stat-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 30px; font-weight: 800;
+    color: var(--accent2);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
+
+  /* MAIN LAYOUT */
+  .main {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 0;
+    max-width: 100%;
+  }
+
+  .left { padding: 44px 48px; border-right: 1px solid var(--border); }
+  .right { padding: 44px 36px; background: var(--bg2); }
+
+  /* SECTION */
+  .section { margin-bottom: 44px; }
+  .section:last-child { margin-bottom: 0; }
+
+  .section-label {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--accent); font-weight: 600;
+    margin-bottom: 18px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* SUMMARY */
+  .summary-text {
+    font-size: 15px; line-height: 1.75;
+    color: rgba(240,239,254,0.8);
+    max-width: 600px;
+  }
+
+  /* EXPERIENCE */
+  .exp-item {
+    padding: 22px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .exp-item:hover { border-color: rgba(108,99,255,0.4); transform: translateY(-2px); }
+
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 4px; }
+
+  .exp-role {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px; font-weight: 700;
+    color: var(--text);
+  }
+
+  .exp-date {
+    font-size: 11px; color: var(--accent);
+    background: var(--tag-bg);
+    border: 1px solid rgba(108,99,255,0.2);
+    border-radius: 6px;
+    padding: 3px 9px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .exp-company {
+    font-size: 13px; color: var(--accent2);
+    margin-bottom: 12px;
+  }
+
+  .exp-bullets { list-style: none; padding: 0; }
+  .exp-bullets li {
+    font-size: 13px; color: rgba(240,239,254,0.7);
+    padding: 3px 0 3px 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--accent); font-size: 11px;
+    top: 4px;
+  }
+
+  /* FEATURED PROJECT */
+  .project-card {
+    background: linear-gradient(135deg, rgba(108,99,255,0.12), rgba(56,189,248,0.06));
+    border: 1px solid rgba(108,99,255,0.3);
+    border-radius: 12px;
+    padding: 22px;
+  }
+  .project-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px; font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .project-desc { font-size: 13px; color: rgba(240,239,254,0.7); line-height: 1.6; }
+
+  /* TAGS */
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 12px; font-weight: 500;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    border: 1px solid rgba(108,99,255,0.18);
+    border-radius: 6px;
+    padding: 4px 10px;
+    transition: background 0.2s;
+  }
+  .tag:hover { background: rgba(108,99,255,0.22); }
+  .tag.blue { background: rgba(56,189,248,0.1); color: #7dd3fc; border-color: rgba(56,189,248,0.18); }
+  .tag.green { background: rgba(74,222,128,0.08); color: #86efac; border-color: rgba(74,222,128,0.15); }
+  .tag.amber { background: rgba(251,191,36,0.08); color: #fcd34d; border-color: rgba(251,191,36,0.15); }
+
+  /* RIGHT SIDEBAR */
+  .sidebar-section { margin-bottom: 34px; }
+  .sidebar-section:last-child { margin-bottom: 0; }
+
+  .sidebar-label {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--accent); font-weight: 600; margin-bottom: 14px;
+  }
+
+  .skill-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 13px;
+  }
+  .skill-row:last-child { border-bottom: none; }
+  .skill-name { color: var(--text); }
+  .skill-dots { display: flex; gap: 3px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border); }
+  .dot.on { background: var(--accent2); }
+
+  .edu-item { margin-bottom: 14px; }
+  .edu-degree { font-size: 13px; font-weight: 500; color: var(--text); }
+  .edu-school { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .edu-year { font-size: 11px; color: var(--accent); margin-top: 3px; }
+
+  .cert {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 12px; color: rgba(240,239,254,0.7);
+    line-height: 1.4;
+  }
+  .cert-icon {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--tag-bg);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 12px; color: var(--accent2);
+    margin-top: 1px;
+  }
+
+  @media (max-width: 760px) {
+    .hero { padding: 48px 24px 36px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 20px; }
+    .hero-name { font-size: 30px; }
+    .main { grid-template-columns: 1fr; }
+    .left { padding: 32px 24px; }
+    .right { padding: 32px 24px; }
+    .stat { padding: 18px 20px; }
+    .stat-number { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="avatar">PP</div>
+    <div>
+      <div class="badge-available">Available to join immediately</div>
+      <h1 class="hero-name">Palash Patil</h1>
+      <p class="hero-title">Senior iOS Developer &nbsp;·&nbsp; Swift &amp; SwiftUI Expert</p>
+      <div class="hero-contacts">
+        <a href="tel:+919579411498" class="contact-chip">📞 +91 9579411498</a>
+        <a href="mailto:dpalashpatil@gmail.com" class="contact-chip">✉ dpalashpatil@gmail.com</a>
+        <a href="https://linkedin.com/in/palashjpatil" class="contact-chip" target="_blank">🔗 linkedin.com/in/palashjpatil</a>
+        <span class="contact-chip">📍 Pune, Maharashtra</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat"><div class="stat-number">7+</div><div class="stat-label">Years Experience</div></div>
+  <div class="stat"><div class="stat-number">99.9%</div><div class="stat-label">Crash-Free Rate</div></div>
+  <div class="stat"><div class="stat-number">30%</div><div class="stat-label">Faster Delivery</div></div>
+  <div class="stat"><div class="stat-number">40%</div><div class="stat-label">Latency Reduction</div></div>
+  <div class="stat"><div class="stat-number">18%</div><div class="stat-label">Engagement Growth</div></div>
+</div>
+
+<!-- MAIN GRID -->
+<div class="main">
+  <div class="left">
+
+    <div class="section">
+      <div class="section-label">About</div>
+      <p class="summary-text">Senior iOS Developer with 7+ years shipping scalable, crash-free mobile apps to the App Store across e-commerce, IoT, and consumer domains. Expert in Swift, SwiftUI, MVVM, and CI/CD pipelines — with a strong track record of measurable business impact at global scale.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Experience</div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-role">Senior iOS Developer</div>
+          <div class="exp-date">Jan 2022 – Apr 2026</div>
+        </div>
+        <div class="exp-company">Capgemini &nbsp;·&nbsp; Pune</div>
+        <ul class="exp-bullets">
+          <li>Led PLP Revamp, Scan &amp; Go, NLP search on the <strong style="color:var(--text)">IKEA Shopping App</strong> — refactored Obj-C to Swift achieving ~99.9% crash-free stability via Firebase Crashlytics.</li>
+          <li>Built reusable SwiftUI components (Skapa Library) cutting feature delivery by <strong style="color:var(--accent2)">30%</strong> and driving <strong style="color:var(--accent2)">18% engagement lift</strong> on IKEA Home Smart.</li>
+          <li>Maintained 80%+ test coverage with XCTest/XCUITest; profiled with Instruments to reduce memory leaks and launch time.</li>
+          <li>Managed App Store Connect releases, TestFlight, CI/CD via Azure; mentored junior developers.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-role">iOS App Developer</div>
+          <div class="exp-date">Jul 2021 – Dec 2021</div>
+        </div>
+        <div class="exp-company">FirstCry &nbsp;·&nbsp; Pune</div>
+        <ul class="exp-bullets">
+          <li>Resolved critical bugs in cart &amp; checkout using TDD — closed 20+ Jira tickets/sprint, reducing backlog by <strong style="color:var(--accent2)">35%</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-role">iOS App Developer</div>
+          <div class="exp-date">Dec 2018 – Jul 2021</div>
+        </div>
+        <div class="exp-company">Maximess Pvt. Ltd &nbsp;·&nbsp; Nagpur</div>
+        <ul class="exp-bullets">
+          <li>Engineered CoreBluetooth wireless printing app (Kodak Smile &amp; Classic); optimized image rendering reducing print latency by <strong style="color:var(--accent2)">40%</strong>.</li>
+          <li>Built AR video creation using ARKit &amp; AVFoundation, driving <strong style="color:var(--accent2)">30% increase</strong> in AR content adoption.</li>
+          <li>Managed full App Store submission lifecycle end-to-end.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Featured Project</div>
+      <div class="project-card">
+        <div class="project-name">⚡ SmartShopAI — AI Twin</div>
+        <p class="project-desc">SwiftUI iOS app featuring a RAG pipeline, semantic search via vector embeddings, and LLM API integration for personalized product recommendations. Demonstrates cutting-edge AI integration on mobile.</p>
+        <div style="margin-top: 14px;" class="tags">
+          <span class="tag">SwiftUI</span>
+          <span class="tag">RAG Pipeline</span>
+          <span class="tag blue">LLM Integration</span>
+          <span class="tag blue">Vector Embeddings</span>
+          <span class="tag green">Semantic Search</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Core Technologies</div>
+      <div class="tags">
+        <span class="tag">Swift</span>
+        <span class="tag">SwiftUI</span>
+        <span class="tag">UIKit</span>
+        <span class="tag">Objective-C</span>
+        <span class="tag">MVVM</span>
+        <span class="tag">VIPER</span>
+        <span class="tag">Clean Architecture</span>
+        <span class="tag blue">async/await</span>
+        <span class="tag blue">Combine</span>
+        <span class="tag blue">GCD</span>
+        <span class="tag">CoreBluetooth</span>
+        <span class="tag">ARKit</span>
+        <span class="tag">CoreData</span>
+        <span class="tag">SwiftData</span>
+        <span class="tag green">Fastlane</span>
+        <span class="tag green">Xcode Cloud</span>
+        <span class="tag green">GitHub Actions</span>
+        <span class="tag amber">Firebase</span>
+        <span class="tag amber">Crashlytics</span>
+        <span class="tag amber">XCTest</span>
+        <span class="tag">SPM</span>
+        <span class="tag">CocoaPods</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="right">
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Expertise Level</div>
+      <div class="skill-row"><span class="skill-name">Swift / SwiftUI</span><div class="skill-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div></div></div>
+      <div class="skill-row"><span class="skill-name">UIKit / ObjC</span><div class="skill-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div></div></div>
+      <div class="skill-row"><span class="skill-name">MVVM / VIPER</span><div class="skill-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div></div></div>
+      <div class="skill-row"><span class="skill-name">CI/CD Pipelines</span><div class="skill-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div></div></div>
+      <div class="skill-row"><span class="skill-name">ARKit / CoreBluetooth</span><div class="skill-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div></div></div>
+      <div class="skill-row"><span class="skill-name">AI / LLM Integration</span><div class="skill-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div><div class="dot"></div></div></div>
+      <div class="skill-row"><span class="skill-name">TDD / XCTest</span><div class="skill-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div></div></div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Education</div>
+      <div class="edu-item">
+        <div class="edu-degree">Master of Computer Applications (MCA)</div>
+        <div class="edu-school">Ballarpur Institute of Technology</div>
+        <div class="edu-year">2018</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Certifications</div>
+      <div class="cert"><div class="cert-icon">✦</div>iOS Development Masterclass 2026 — SwiftUI, SwiftData &amp; AI</div>
+      <div class="cert"><div class="cert-icon">✦</div>Generative AI Architectures — LLM, RAG, Vector DB</div>
+      <div class="cert"><div class="cert-icon">✦</div>Master CI/CD for iOS</div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Tools &amp; Platforms</div>
+      <div class="tags" style="gap:6px;">
+        <span class="tag" style="font-size:11px;">Figma</span>
+        <span class="tag" style="font-size:11px;">Jira</span>
+        <span class="tag" style="font-size:11px;">Confluence</span>
+        <span class="tag" style="font-size:11px;">Xcode</span>
+        <span class="tag" style="font-size:11px;">Git / GitHub</span>
+        <span class="tag" style="font-size:11px;">Bitbucket</span>
+        <span class="tag" style="font-size:11px;">TestFlight</span>
+        <span class="tag" style="font-size:11px;">App Store Connect</span>
+        <span class="tag" style="font-size:11px;">Scrum / Kanban</span>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Location</div>
+      <p style="font-size:13px; color: var(--muted);">Pune, Maharashtra — 411033<br><span style="color:var(--accent2); font-size:12px;">Open to remote &amp; on-site roles</span></p>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
